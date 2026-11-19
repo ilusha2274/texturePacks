@@ -26,6 +26,17 @@ Mojang). С одним паком Velocity видит, что пак с этим
    получит старый zip, sha1 не совпадёт - «не удалось загрузить ресурспак». Новый `?v=` - новый URL,
    мимо кеша.
 
+## IQ-тест лобби
+
+`iq/` - фоны меню IQ-теста (352x222, режутся на половины по 176 - атлас шрифтов клиента 256x256),
+картинки вопросов-головоломок (`iq/puzzles.py`), шрифты строк `hypetrain:iq_t<Y>` (ванильные картинки
+шрифта, скопированные в `hypetrain:font/iq/`, с другим ascent; провайдер пробела - первым). `build.sh`
+только копирует готовые `iq/assets`. После правок IQ: `python3 -I iq/build_iq_assets.py` (нужен ванильный
+client.jar на маке; он же пишет `font-widths.txt` и `picture-questions.yml` в ресурсы LobbyMenuPlugin -
+пересобрать плагин), затем `./network/build.sh`. Сборка падает, если шрифт нарушает ограничения клиента
+(ascent > height, символ больше 256x256). `iq/preview_title.py` рисует экраны по JSON из `/iqadmin preview` -
+проверка вёрстки без клиента. Пустая надпись «Инвентарь» (`container.inventory`) - в `assets/minecraft/lang`.
+
 ## Что тут своего
 
 - `assets/hypetrain/font/fade.json` + `textures/font/fade.png` - символ `` шрифта

@@ -35,6 +35,11 @@ cp -R "$ROOT/weapons/assets" "$STAGE/"
 # них генерирует traitor/build_models.py (запускаем, чтобы были свежие).
 python3 -I "$ROOT/traitor/build_models.py" > /dev/null
 cp -R "$ROOT/traitor/assets" "$STAGE/"
+# IQ-тест лобби: фоны меню, шрифты строк и картинки вопросов (hypetrain:iq*). assets генерирует
+# iq/build_iq_assets.py - ему нужен ванильный client.jar на маке, поэтому здесь не запускаем: после
+# правок IQ прогнать его руками и пересобрать LobbyMenuPlugin (он же пишет таблицу ширин в плагин).
+# Пустая надпись «Инвентарь» (container.inventory) для меню теста - в network/assets/minecraft/lang.
+cp -R "$ROOT/iq/assets" "$STAGE/"
 
 # Шкала голода: маньяк прятал её всю, а в общем паке это задело бы все режимы (в Спидране голод
 # важен). Оставляем прозрачными только спрайты *_hunger - плагин маньяка вешает игрокам скрытый
