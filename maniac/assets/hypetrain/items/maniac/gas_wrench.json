@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "hypetrain:item/maniac/gas_wrench"
+    "model": "hypetrain:item/maniac/3d/gas_wrench"
   }
 }

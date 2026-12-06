@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "hypetrain:item/maniac/sword"
+    "model": "hypetrain:item/maniac/3d/sword"
   }
 }

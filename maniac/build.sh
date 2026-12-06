@@ -39,10 +39,13 @@ EOF
 simple_item medkit     minecraft:item/golden_apple
 simple_item adrenaline minecraft:item/dragon_breath
 simple_item fuel       minecraft:item/lava_bucket
-simple_item gas_wrench minecraft:item/iron_hoe
-simple_item sword      minecraft:item/stone_sword
 simple_item defibrillator minecraft:item/heart_of_the_sea
 simple_item maniac_hook minecraft:item/fishing_rod
+simple_item ability_rot minecraft:item/slime_ball
+simple_item ability_spark minecraft:item/fire_charge
+simple_item ability_clone minecraft:item/ender_eye
+simple_item ability_clone_swap minecraft:item/ender_pearl
+simple_item ability_invis minecraft:item/phantom_membrane
 
 # Арбалет выдаётся уже заряженным и пропадает после выстрела, поэтому важны два вида: заряжен
 # (crossbow_arrow.png) и пустой (crossbow_standby.png). Натяжение не рисуем - его не бывает.
@@ -111,6 +114,9 @@ cat > "$ITEMS/dynamite_block.json" <<EOF
   }
 }
 EOF
+
+# 3D-модели маньяков (головы, оружие, ловушки) и предметов выживших из bbmodels/.
+python3 -I build_3d_models.py
 
 if [ "$1" = "--items-only" ]; then
     exit 0
