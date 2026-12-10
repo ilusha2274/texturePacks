@@ -1,13 +1,6 @@
 {
   "model": {
-    "type": "minecraft:select",
-    "property": "minecraft:charge_type",
-    "cases": [
-      {
-        "when": "arrow",
-        "model": { "type": "minecraft:model", "model": "hypetrain:item/maniac/crossbow_arrow" }
-      }
-    ],
-    "fallback": { "type": "minecraft:model", "model": "hypetrain:item/maniac/crossbow_standby" }
+    "type": "minecraft:model",
+    "model": "hypetrain:item/maniac/3d/crossbow"
   }
 }

@@ -47,37 +47,7 @@ simple_item ability_clone minecraft:item/ender_eye
 simple_item ability_clone_swap minecraft:item/ender_pearl
 simple_item ability_invis minecraft:item/phantom_membrane
 
-# Арбалет выдаётся уже заряженным и пропадает после выстрела, поэтому важны два вида: заряжен
-# (crossbow_arrow.png) и пустой (crossbow_standby.png). Натяжение не рисуем - его не бывает.
-if [ -f "$TEXTURES/crossbow_arrow.png" ]; then
-    arrow=hypetrain:item/maniac/crossbow_arrow
-    echo "  crossbow (заряжен): своя текстура"
-else
-    arrow=minecraft:item/crossbow_arrow
-    echo "  crossbow (заряжен): заглушка (нет $TEXTURES/crossbow_arrow.png)"
-fi
-if [ -f "$TEXTURES/crossbow_standby.png" ]; then
-    standby=hypetrain:item/maniac/crossbow_standby
-    echo "  crossbow (пустой): своя текстура"
-else
-    standby=minecraft:item/crossbow
-    echo "  crossbow (пустой): заглушка (нет $TEXTURES/crossbow_standby.png)"
-fi
-cat > "$ITEMS/crossbow.json" <<EOF
-{
-  "model": {
-    "type": "minecraft:select",
-    "property": "minecraft:charge_type",
-    "cases": [
-      {
-        "when": "arrow",
-        "model": { "type": "minecraft:model", "model": "$arrow" }
-      }
-    ],
-    "fallback": { "type": "minecraft:model", "model": "$standby" }
-  }
-}
-EOF
+# Арбалет, бита, ключ, бинты, кусачки и дробовик собираются как 3D-модели в build_3d_models.py.
 
 # Динамит - блок (дисплей в мире, «дышит» и горит из кода). Своя модель включается, когда есть
 # dynamite_side.png; верх/низ берутся из dynamite_top.png/dynamite_bottom.png, а если их нет - от

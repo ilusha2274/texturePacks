@@ -38,7 +38,7 @@ GHOST_HEAD_CENTER = (0.0, 37.325, -0.15)
 GHOST_HEAD_DISPLAY_SCALE = 1.76
 
 # Предметы выживших, для которых в слоте инвентаря (gui) оставляем плоскую 2D-иконку.
-# Для gas_wrench, sword, bandage, wire_cutters, shotgun используем 3D-модель и в GUI.
+# Для gas_wrench, sword, bandage, wire_cutters, shotgun, crossbow используем 3D-модель и в GUI.
 GUI_2D_ITEMS = {"adrenaline", "medkit", "fuel"}
 
 SURVIVOR_3D_ITEMS = [
@@ -50,6 +50,7 @@ SURVIVOR_3D_ITEMS = [
     "gas_wrench",
     "wire_cutters",
     "shotgun",
+    "crossbow",
 ]
 
 # Переопределения display для моделей с некорректным или отсутствующим положением в руке/GUI.
@@ -66,6 +67,14 @@ ITEM_DISPLAY_OVERRIDES = {
     "adrenaline": {
         "firstperson_righthand": {"rotation": [0, 0, 165], "translation": [2.5, 1, 0]},
         "firstperson_lefthand": {"rotation": [0, 0, 165], "translation": [2.5, 1, 0]},
+    },
+    # Арбалет — заряженный Material.CROSSBOW: клиент применяет свою позу руки (CROSSBOW_HOLD и
+    # поворот от 1-го лица), поэтому display совмещён с матрицами ванильного minecraft:item/crossbow.json.
+    "crossbow": {
+        "thirdperson_righthand": {"rotation": [0, 75, 0], "translation": [2, 0.1, -3], "scale": [0.9, 0.9, 0.9]},
+        "thirdperson_lefthand": {"rotation": [0, -105, 0], "translation": [2, 0.1, -3], "scale": [0.9, 0.9, 0.9]},
+        "firstperson_righthand": {"rotation": [3, 91, 0], "translation": [4.2, 2.8, 1.3], "scale": [0.72, 0.72, 0.72]},
+        "firstperson_lefthand": {"rotation": [3, -89, 0], "translation": [4.2, 2.8, 1.3], "scale": [0.72, 0.72, 0.72]},
     },
 }
 
