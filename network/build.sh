@@ -35,6 +35,10 @@ cp -R "$ROOT/weapons/assets" "$STAGE/"
 # них генерирует traitor/build_models.py (запускаем, чтобы были свежие).
 python3 -I "$ROOT/traitor/build_models.py" > /dev/null
 cp -R "$ROOT/traitor/assets" "$STAGE/"
+# Косметика и реквизит сети (hypetrain:cosmetic/ushanka_2027, hypetrain:cosmetic/gift и др.).
+# Исходники - cosmetics/*.bbmodel, assets генерирует cosmetics/build_models.py.
+python3 -I "$ROOT/cosmetics/build_models.py" > /dev/null
+cp -R "$ROOT/cosmetics/assets" "$STAGE/"
 # IQ-тест лобби: фоны меню, шрифты строк и картинки вопросов (hypetrain:iq*). assets генерирует
 # iq/build_iq_assets.py - ему нужен ванильный client.jar на маке, поэтому здесь не запускаем: после
 # правок IQ прогнать его руками и пересобрать LobbyMenuPlugin (он же пишет таблицу ширин в плагин).

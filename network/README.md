@@ -16,6 +16,9 @@ Mojang). С одним паком Velocity видит, что пак с этим
    в Blockbench. `build.sh` сам запускает `traitor/build_models.py`, который пересоздаёт
    `traitor/assets` (иконка шприца в инвентаре — адреналин Маньяка с зелёной жидкостью).
    `traitor/build-test.sh` + `serve-test.sh` — тестовый пак с мака без правки общего.
+   Косметика и реквизит сети — в `cosmetics/`: модели `cosmetics/*.bbmodel` (`ushanka_2027.bbmodel`,
+   `gift.bbmodel` и др.) в формате Java Block/Item. `build.sh` сам запускает
+   `cosmetics/build_models.py`, который пересоздаёт `cosmetics/assets` (`hypetrain:cosmetic/<id>`).
 2. `./network/build.sh` - соберёт `network/hypetrain-pack.zip` и напечатает sha1.
 3. Закоммить и запушь репозиторий.
 4. В `server.properties` **всех шести** Paper-серверов впиши новый `resource-pack-sha1` и поменяй
