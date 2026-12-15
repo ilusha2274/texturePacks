@@ -25,6 +25,9 @@ echo "  предметы обновлены"
 
 cp pack.mcmeta "$STAGE/"
 cp -R assets "$STAGE/"
+# 3D-предметы лобби (например, hypetrain:burger). Исходники - lobby/*.bbmodel, assets генерирует
+# lobby/build_models.py (не трогая плоские предметы вроде rotten_tomato).
+python3 -I "$ROOT/lobby/build_models.py" > /dev/null
 cp -R "$ROOT/lobby/assets" "$STAGE/"
 cp -R "$ROOT/maniac/assets" "$STAGE/"
 # Оружие дуэлей лобби (кремнёвый пистолет, hypetrain:flintlock_red|blue). Исходник модели —

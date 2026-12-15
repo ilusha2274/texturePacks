@@ -8,6 +8,8 @@ Mojang). С одним паком Velocity видит, что пак с этим
 ## Как обновить
 
 1. Правь текстуры в папках режимов (`lobby/`, `maniac/`, `hideandseek/`) - как раньше.
+   3D-предметы лобби — в `lobby/*.bbmodel` (`burger.bbmodel` → `hypetrain:burger`); `build.sh` сам
+   запускает `lobby/build_models.py`, который обновляет `lobby/assets`.
    Оружие дуэлей — в `weapons/`: модель правится в `weapons/flintlock.bbmodel`, потом
    `python3 weapons/bbmodel_to_java.py` пересоздаёт `weapons/assets` (положение в руке — словарь
    `DISPLAY` в этом скрипте).
